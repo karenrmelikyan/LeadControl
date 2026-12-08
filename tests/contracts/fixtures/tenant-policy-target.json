@@ -1,0 +1,16 @@
+{
+  "id": "leadcontrol-target-two-tenants-policy",
+  "status": "approved-target-pending-engine",
+  "tenants": [
+    { "tenant": "A", "local_city_id": 1, "local_category_id": 1, "local_contractor_id": 1, "local_lead_id": 1, "policy_version": 1, "personal_ttl_seconds": 60, "accept_delta": 1, "expected_isolated_state_key": "A:1:1:1" },
+    { "tenant": "B", "local_city_id": 1, "local_category_id": 1, "local_contractor_id": 1, "local_lead_id": 1, "policy_version": 2, "personal_ttl_seconds": 120, "accept_delta": 3, "expected_isolated_state_key": "B:1:1:1" }
+  ],
+  "adversarial_expectations": [
+    "A cannot accept B's offer or retrieve B's contact",
+    "A's scheduler, weight, rotation and notification identity cannot mutate B's records",
+    "missing tenant context fails closed",
+    "policy edits affect only newly created Leads; old Leads keep their version through reopening and delayed completion",
+    "ordinary expiry blocks new intake, not the completion of an initiated Lead"
+  ],
+  "note": "Approved LeadControl target, not an executed SPECIALIST case or implemented SaaS behavior."
+}

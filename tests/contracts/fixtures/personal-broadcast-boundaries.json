@@ -1,0 +1,17 @@
+{
+  "id": "source-analysis-personal-broadcast-boundaries",
+  "status": "source-analysis-not-executed",
+  "clock": "2026-01-01T12:00:00Z",
+  "policy": { "personal_ttl_seconds": 60, "not_agreed_cutoff_minutes": 30, "weight_min": 0, "weight_max": 100, "accept_delta": 1, "personal_expiry_delta": -3, "work_completion_delta": 2 },
+  "cases": [
+    { "case": "queued-unsent", "sent_at": null, "expires_at": null, "expected": "pending, not TTL-expired or acceptable" },
+    { "case": "confirmed-personal", "sent_at": "2026-01-01T12:00:00Z", "expires_at": "2026-01-01T12:01:00Z", "expected": "accept at 12:00:59.999Z; reject and expire at 12:01:00Z" },
+    { "case": "broadcast-failed-reserved", "broadcast_delivery_attempted_at": "2026-01-01T12:00:00Z", "sent_at": null, "expected": "no automatic retry and no acceptance" },
+    { "case": "broadcast-confirmed", "broadcast_delivery_attempted_at": "2026-01-01T12:00:00Z", "sent_at": "2026-01-01T12:00:01Z", "expires_at": null, "expected": "no elapsed-time expiry" },
+    { "case": "not-agreed-before-cutoff", "accepted_at": "2026-01-01T12:00:00Z", "refused_at": "2026-01-01T12:29:59Z", "other_eligible": true, "expected": "new cycle, exclude declined contractor" },
+    { "case": "not-agreed-at-cutoff", "accepted_at": "2026-01-01T12:00:00Z", "refused_at": "2026-01-01T12:30:00Z", "other_eligible": true, "expected": "terminal declined" },
+    { "case": "clamped-acceptance-rollback", "weight_before_accept": 100, "actual_accept_delta": 0, "expected_weight_after_refusal": 100 }
+  ],
+  "source": ["config/lead_distribution.php", "app/Services/LeadOfferAcceptanceService.php", "app/Services/LeadDistributionService.php", "app/Services/MasterWeightService.php", "app/Services/TelegramLeadMessageService.php"],
+  "note": "Analysis-only expectations; requires isolated source execution before parity baseline is promoted to observed."
+}

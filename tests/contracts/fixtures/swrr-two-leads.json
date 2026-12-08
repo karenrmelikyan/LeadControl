@@ -1,0 +1,17 @@
+{
+  "id": "source-analysis-swrr-two-leads",
+  "status": "source-executed-mysql-reference",
+  "source": "app/Services/LeadDistributionService.php::buildSequence/buildPoolSequence/applyFirstOfferRotation/buildRemainingSequence",
+  "clock": "2026-01-01T12:00:00Z",
+  "city_id": 11,
+  "category_id": 21,
+  "contractors": [
+    { "id": 101, "pool": "main", "weight": 2, "initial_balance": 0, "last_first_offer_at": null },
+    { "id": 102, "pool": "main", "weight": 1, "initial_balance": 0, "last_first_offer_at": null }
+  ],
+  "leads": [
+    { "id": 301, "cycle": 1, "expected_sequence": [101, 102], "expected_persistent_balances": { "101": -1, "102": 1 }, "expected_first_offer_counts": { "101": 1, "102": 0 } },
+    { "id": 302, "cycle": 1, "expected_sequence": [102, 101], "expected_persistent_balances": { "101": 1, "102": -1 }, "expected_first_offer_counts": { "101": 1, "102": 1 } }
+  ],
+  "note": "Observed with source LeadDistributionService::buildSequence in isolated MySQL reference test test_reference_fixture_two_leads_preserves_swrr_sequence_and_state (1 test, 11 assertions); logical fixture IDs map to inserted test IDs. For each Lead only the first decision persists."
+}
